@@ -1907,7 +1907,7 @@ class GWCat(object):
                         if verbose: print('skipping plotting {} map. Adding links'.format(pp['linktxt']))
                         if awsLog:
                             timenow=Time.now().isot
-                            awsLogF.write('{},{},{},{},{}}\n}'.format(ev,"skymap-plot",pp['pngFile'],timenow,"no update"))
+                            awsLogF.write('{},{},{},{},{}\n}'.format(ev,"skymap-plot",pp['pngFile'],timenow,"no update"))
                         # add links
                         # self.addLink(ev,
                         #     {'url':self.rel2abs(pp['pngFile']),'text':pp['linktxt'],
@@ -1928,7 +1928,7 @@ class GWCat(object):
                             addCredit=credit,addLogos=logos,border=border,lw=lw,fontsize=fontsize)
                         if awsLog:
                             timenow=Time.now().isot
-                            awsLogF.write('{},{},{},{},{}}\n}'.format(ev,"skymap-plot",pp['pngFile'],timenow,"new"))
+                            awsLogF.write('{},{},{},{},{}\n}'.format(ev,"skymap-plot",pp['pngFile'],timenow,"new"))
                         # add links
                         # self.addLink(ev,
                         #     {'url':self.rel2abs(pp['pngFile']),'text':pp['linktxt'],
@@ -2762,7 +2762,7 @@ class GWCat(object):
             if not wfs[ev]['update']:
                 if awsLog:
                     timenow=Time.now().isot
-                    awsLogF.write('{},{},{},{},{}}\n}'.format(ev,"waveform-compressed",wfs[ev]['wfFile'],timenow,"no update"))
+                    awsLogF.write('{},{},{},{},{}\n}'.format(ev,"waveform-compressed",wfs[ev]['wfFile'],timenow,"no update"))
             m1=wfs[ev]['M1']
             m2=wfs[ev]['M2']
             mch=wfs[ev]['Mchirp']
@@ -2828,7 +2828,7 @@ class GWCat(object):
             self.addLink(ev,link)
             if awsLog:
                 timenow=Time.now().isot
-                awsLogF.write('{},{},{},{},{}}\n}'.format(ev,"waveform-compressed",wfs[ev]['wfFile'],timenow,"new"))
+                awsLogF.write('{},{},{},{},{}\n}'.format(ev,"waveform-compressed",wfs[ev]['wfFile'],timenow,"new"))
         if awsLog:
             awsLogF.close()
         return
