@@ -24,7 +24,7 @@ catlist={'GWTC':{'type':'confident'},
 
 def cat2url(cat,devMode=False):
     roots={'dev':'https://openscience-dev.ligo.caltech.edu/eventapi/json/',
-        'public':'https://www.gw-openscience.org/eventapi/json/'
+        'public':'https://www.gwosc.org/eventapi/json/'
     }
     if not cat in catlist:
         print('WARNING: catalog {} not valid.'.format(cat))
@@ -73,7 +73,7 @@ def getGwosc(url='',verbose=True,export=False,dirOut=None,fileOut=None,indent=2,
 def getGWTC(url='',useLocal=False,verbose=True,export=False,dirOut=None,fileOut=None,indent=2,triggers=False,devMode=False,catalog='GWTC',sess=None):
     """Get GWTC from GWOSC json files and add parameters.
     Inputs:
-        * url [string, optional]: URL to download from. Default=https://www.gw-openscience.org/eventapi/html/GWTC-1-confident/
+        * url [string, optional]: URL to download from. Default=https://www.gwosc.org/eventapi/html/GWTC-1-confident/
         * useLocal [boolean, optional]: Set to use local files (default URL=data/local-mirror/GWTC-dev.json)
         * verbose [boolean, optional]: set for verbose output. Default=False
         * export [boolean, optional]: set for export to JSON file output. Default=False
@@ -98,7 +98,7 @@ def getGWTC(url='',useLocal=False,verbose=True,export=False,dirOut=None,fileOut=
         # elif useLocal:
         #     url='data/local-mirror/GWTC-dev.json'
         # else:
-        #     url='https://www.gw-openscience.org/eventapi/json/GWTC/'
+        #     url='https://www.gwosc.org/eventapi/json/GWTC/'
     if verbose: print('Retrieving {} data from {}'.format(catalog,url))
     if devMode:
         if not sess:
@@ -180,14 +180,14 @@ def getGWTC(url='',useLocal=False,verbose=True,export=False,dirOut=None,fileOut=
         if 'jsonurl' in gwtcdata['data'][ev]:
             jsonurl=gwtcdata['data'][ev]['jsonurl']
             if devMode:
-                jsonurl=jsonurl.replace('https://www.gw-openscience.org','https://openscience-dev.ligo.caltech.edu')
+                jsonurl=jsonurl.replace('https://www.gwosc.org','https://openscience-dev.ligo.caltech.edu')
             # ***replace with local version***
             jsonurllocal='data/local-mirror/{}-v{}.json'.format(gwtcdata['data'][ev]['commonName'],gwtcdata['data'][ev]['version'])
             if useLocal:
                 # fudge for local mirrors
                 gwtcdata['data'][ev]['jsonurl_local']=jsonurllocal
                 if gwtcdata['data'][ev]['catalog.shortName']=='GWTC-1-confident':
-                    jsonurl=jsonurl.replace('https://openscience-dev.ligo.caltech.edu/','https://www.gw-openscience.org/')
+                    jsonurl=jsonurl.replace('https://openscience-dev.ligo.caltech.edu/','https://www.gwosc.org/')
                 if gwtcdata['data'][ev]['catalog.shortName']=='GWTC-2':
                     # replace GWTC-2 with local versions
                     jsonurl=jsonurllocal
@@ -309,7 +309,7 @@ def gwtc_to_cat(gwtcdata,datadict,verbose=False,devMode=False,catalog='GWTC'):
         # if devMode:
         #     url='https://openscience-dev.ligo.caltech.edu/eventapi/json/GWTC/'
         # else:
-        #     url='https://gw-openscience.org/eventapi/json/GWTC/'
+        #     url='https://gwosc.org/eventapi/json/GWTC/'
     catOut={}
     linksOut={}
     conv={
@@ -437,6 +437,8 @@ def gwtc_to_cat(gwtcdata,datadict,verbose=False,devMode=False,catalog='GWTC'):
                 else:
                     datalink['filetype']='unknown'
                 if datalink['url'].find('gw-openscience')>0:
+                    datalink['src']='gwosc'
+                elif datalink['url'].find('gwosc')>0:
                     datalink['src']='gwosc'
                 elif datalink['url'].find('zenodo')>0:
                     datalink['src']='zenodo'

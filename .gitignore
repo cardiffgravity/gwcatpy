@@ -1,3 +1,4 @@
 *.pyc
 data/
 md5sums.txt
+.ipynb_checkpoints/*
