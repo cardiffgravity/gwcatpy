@@ -4,6 +4,9 @@ import numpy as np
 import zenodo_get as zen
 import re
 
+#set Time precision to seconds
+Time.precision=0
+
 catlist={'GWTC':{'type':'confident'},
     'GWTC-1-confident':{'type':'confident'},
     'GWTC-2':{'type':'confident'},

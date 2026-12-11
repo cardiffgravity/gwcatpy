@@ -7,6 +7,9 @@ from bs4 import BeautifulSoup
 from astropy.time import Time
 from astropy import units as un
 
+#set Time precision to seconds
+Time.precision=0
+
 def gps2obsrun(GPS):
     """Convert GPS to observing run
     Inputs:

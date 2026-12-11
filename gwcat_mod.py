@@ -19,6 +19,8 @@ import ciecplib
 # import gracedb
 # import gwosc
 
+#set Time precision to seconds
+Time.precision=0
 
 class MemoryLimitError(Exception):
     """Exception raised when memory usage exceeds the specified limit"""
@@ -1904,7 +1906,7 @@ class GWCat(object):
                     if not pp['update']:
                         if verbose: print('skipping plotting {} map. Adding links'.format(pp['linktxt']))
                         if awsLog:
-                            timenow=datetime.datetime.isoformat(datetime.datetime.now(),timespec='seconds')
+                            timenow=Time.now().isot
                             awsLogF.write('{},{},{},{},{}}\n}'.format(ev,"skymap-plot",pp['pngFile'],timenow,"no update"))
                         # add links
                         # self.addLink(ev,
@@ -1925,7 +1927,7 @@ class GWCat(object):
                             plotbounds=plotbounds,plotlabels=plotlabels,plotlines=plotlines,
                             addCredit=credit,addLogos=logos,border=border,lw=lw,fontsize=fontsize)
                         if awsLog:
-                            timenow=datetime.datetime.isoformat(datetime.datetime.now(),timespec='seconds')
+                            timenow=Time.now().isot
                             awsLogF.write('{},{},{},{},{}}\n}'.format(ev,"skymap-plot",pp['pngFile'],timenow,"new"))
                         # add links
                         # self.addLink(ev,
@@ -2759,7 +2761,7 @@ class GWCat(object):
         for ev in wfs:
             if not wfs[ev]['update']:
                 if awsLog:
-                    timenow=datetime.datetime.isoformat(datetime.datetime.now(),timespec='seconds')
+                    timenow=Time.now().isot
                     awsLogF.write('{},{},{},{},{}}\n}'.format(ev,"waveform-compressed",wfs[ev]['wfFile'],timenow,"no update"))
             m1=wfs[ev]['M1']
             m2=wfs[ev]['M2']
@@ -2825,7 +2827,7 @@ class GWCat(object):
                 'type':'waveform-compressed','created':Time.now().isot,'offset':float('{:.5f}'.format(-wfs[ev]['t30'])),'tmerge':0.0}
             self.addLink(ev,link)
             if awsLog:
-                timenow=datetime.datetime.isoformat(datetime.datetime.now(),timespec='seconds')
+                timenow=Time.now().isot
                 awsLogF.write('{},{},{},{},{}}\n}'.format(ev,"waveform-compressed",wfs[ev]['wfFile'],timenow,"new"))
         if awsLog:
             awsLogF.close()
