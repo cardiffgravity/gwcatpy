@@ -265,7 +265,7 @@ def getGWTC(url='',useLocal=False,verbose=True,export=False,dirOut=None,fileOut=
                         else:
                             if verbose:print('using old data_link: {}'.format(gwtcdata['data'][ev]['data_link']))
                         try:
-                            gwtcdata['data'][ev]['zenodo_version']=int(re.match('.*\/record\/([0-9]*)\/',zenf).groups()[0])
+                            gwtcdata['data'][ev]['zenodo_version']=int(re.match('.*/record/([0-9]*)/',zenf).groups()[0])
                         except:
                             print('unable to get zenodo version number from:',zenf)
                         if verbose:print('zenodo data link for {}:{}'.format(ev,zenf))
